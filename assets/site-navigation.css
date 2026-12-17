@@ -76,12 +76,12 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
 /* Keep the expanded name's oo and flo spacing even with heinhtetkyaw. */
 .logo-home.open .cw + .seg,.logo-compact:hover .cw + .seg,.logo-compact.open .cw + .seg,
 .logo-compact:focus-visible .cw + .seg{margin-left:.025em}
-.logo-home.open .name-double-o,.logo-compact:hover .name-double-o,.logo-compact.open .name-double-o,
-.logo-compact:focus-visible .name-double-o{letter-spacing:0}
+.logo-home.open .cw + .seg>span,.logo-compact:hover .name-double-o,.logo-compact.open .name-double-o,
+.logo-compact:focus-visible .name-double-o{letter-spacing:-.015em}
 @media (hover:hover){.logo-compact:hover{letter-spacing:-.012em}}
 .logo-compact:focus-visible,.logo-compact.open{letter-spacing:-.012em}
 /* Space the expanded f-l join without changing the compact H.WF mark. */
-.logo-home.open .cf,.logo-compact:hover .cf,.logo-compact:focus-visible .cf,.logo-compact.open .cf{margin-left:-.04em}
+.logo-home.open .cf,.logo-compact:hover .cf,.logo-compact:focus-visible .cf,.logo-compact.open .cf{margin-left:-.05em}
 .logo-home.open .cf + .seg,.logo-compact:hover .cf + .seg,
 .logo-compact:focus-visible .cf + .seg,.logo-compact.open .cf + .seg{margin-left:.07em}
 .logo .dash{display:grid;align-items:baseline}
