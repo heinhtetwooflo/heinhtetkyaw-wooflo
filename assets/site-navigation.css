@@ -69,7 +69,7 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
   .logo-compact:hover .cs{width:var(--wo);margin-left:0}
 }
 .logo .ch{--wc:.6378em;--wo:.53em}
-.logo .cw{--wc:.9737em;--wo:.743em;margin-left:-.0289em}
+.logo .cw{--wc:.9737em;--wo:.743em;margin-left:-.055em}
 .logo .cf{--wc:.5508em;--wo:.309em;margin-left:-.022em}
 /* Tighten only the k/y join in the expanded compact corner logo. */
 .logo-compact .name-tail{margin-left:-.035em}
