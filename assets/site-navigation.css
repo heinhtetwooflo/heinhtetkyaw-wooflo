@@ -91,9 +91,9 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
 .logo-compact:hover .cf + .seg,.logo-compact:focus-visible .cf + .seg,
 .logo-compact.open .cf + .seg{margin-left:.06em}
 /* Slightly tighten the ooflo joins on the homepage wordmark only. */
-.logo-home.open .cw + .seg>span{letter-spacing:-.02em}
-.logo-home.open .cf{margin-left:-.06em}
-.logo-home.open .cf + .seg{margin-left:.06em}
+.logo-home.open .cw + .seg>span{letter-spacing:-.025em}
+.logo-home.open .cf{margin-left:-.065em}
+.logo-home.open .cf + .seg{margin-left:.055em}
 .logo .dash{display:grid;align-items:baseline}
 .logo .dash>*{grid-area:1/1}
 .logo .dash .t{display:block;width:0;visibility:hidden;white-space:nowrap}
