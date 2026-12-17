@@ -69,10 +69,8 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
   .logo-compact:hover .cs{width:var(--wo);margin-left:0}
 }
 .logo .ch{--wc:.6378em;--wo:.53em}
-.logo .cw{--wc:.9737em;--wo:.743em;margin-left:-.25em}
+.logo .cw{--wc:.9737em;--wo:.743em;margin-left:-.0289em}
 .logo .cf{--wc:.5508em;--wo:.309em;margin-left:-.022em}
-.logo.open .cs.cw,.logo-compact:focus-visible .cs.cw{margin-left:-.25em}
-@media (hover:hover){.logo-compact:hover .cs.cw{margin-left:-.25em}}
 /* Tighten only the k/y join in the expanded compact corner logo. */
 .logo-compact .name-tail{margin-left:-.035em}
 .logo-compact .name-double-o{letter-spacing:-.035em}
@@ -103,7 +101,7 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
 .logo.nav-leaving .cs>*,.logo.nav-leaving .seg>span,.logo.nav-leaving .sep i{transition:none!important}
 .logo.nav-leaving{view-transition-name:none}
 html.nav-page-arrival .logo{view-transition-name:none}
-.sep{display:inline-grid;align-items:baseline;position:relative;z-index:2;margin-left:.0553em;transition:margin .5s var(--ease)}
+.sep{display:inline-grid;align-items:baseline;margin-left:.0553em;transition:margin .5s var(--ease)}
 .logo.open .sep,.logo-compact:focus-visible .sep{margin-left:0;margin-right:-.07em}
 .sep i{grid-area:1/1;font-style:normal;transition:opacity .3s ease,transform .5s var(--ease)}
 .sep .dash{opacity:1}
@@ -112,7 +110,6 @@ html.nav-page-arrival .logo{view-transition-name:none}
   .logo-compact:hover .sep{margin-left:0;margin-right:-.07em}
 }
 .logo.nav-collapsing .cs{width:var(--wc);margin-left:0}
-.logo.nav-collapsing .cs.cw{margin-left:-.25em}
 .logo.nav-collapsing .cs .g{opacity:1}
 .logo.nav-collapsing .cs .t{opacity:0}
 .logo.nav-collapsing .seg{grid-template-columns:0fr}
