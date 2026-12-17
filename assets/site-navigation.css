@@ -81,9 +81,9 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
 @media (hover:hover){.logo-compact:hover{letter-spacing:-.012em}}
 .logo-compact:focus-visible,.logo-compact.open{letter-spacing:-.012em}
 /* Space the expanded f-l join without changing the compact H.WF mark. */
-.logo-home.open .cf,.logo-compact:hover .cf,.logo-compact:focus-visible .cf,.logo-compact.open .cf{margin-left:-.01em}
+.logo-home.open .cf,.logo-compact:hover .cf,.logo-compact:focus-visible .cf,.logo-compact.open .cf{margin-left:-.04em}
 .logo-home.open .cf + .seg,.logo-compact:hover .cf + .seg,
-.logo-compact:focus-visible .cf + .seg,.logo-compact.open .cf + .seg{margin-left:.025em}
+.logo-compact:focus-visible .cf + .seg,.logo-compact.open .cf + .seg{margin-left:.07em}
 .logo .dash{display:grid;align-items:baseline}
 .logo .dash>*{grid-area:1/1}
 .logo .dash .t{display:block;width:0;visibility:hidden;white-space:nowrap}
