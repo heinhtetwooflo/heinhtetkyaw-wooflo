@@ -84,6 +84,12 @@ html.fonts-pending #logo,html.fonts-pending #top-nav{visibility:visible}
 .logo-home.open .cf,.logo-compact:hover .cf,.logo-compact:focus-visible .cf,.logo-compact.open .cf{margin-left:-.05em}
 .logo-home.open .cf + .seg,.logo-compact:hover .cf + .seg,
 .logo-compact:focus-visible .cf + .seg,.logo-compact.open .cf + .seg{margin-left:.07em}
+/* Slightly tighten only the expanded .wooflo wordmark on inner pages. */
+.logo-compact:hover .cw + .seg,.logo-compact:focus-visible .cw + .seg,
+.logo-compact.open .cw + .seg{margin-left:.015em}
+.logo-compact:hover .cf,.logo-compact:focus-visible .cf,.logo-compact.open .cf{margin-left:-.055em}
+.logo-compact:hover .cf + .seg,.logo-compact:focus-visible .cf + .seg,
+.logo-compact.open .cf + .seg{margin-left:.06em}
 .logo .dash{display:grid;align-items:baseline}
 .logo .dash>*{grid-area:1/1}
 .logo .dash .t{display:block;width:0;visibility:hidden;white-space:nowrap}
