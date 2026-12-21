@@ -222,7 +222,7 @@
       opacity:1;visibility:visible;transition-delay:0s;
     }
     .fact-loading{
-      position:static;display:block;margin-top:8px;transform:none;
+      position:absolute;display:block;left:0;top:100%;margin:0;transform:none;
     }
     .row{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:8px;margin-bottom:20px}
     .drive-pair{height:124px}
@@ -235,6 +235,10 @@
     .track figure{flex-basis:clamp(84px,24vw,112px)}
     #top-nav{top:calc(12px + env(safe-area-inset-top,0px));gap:clamp(28px,8vw,40px)}
     #top-nav a{font-size:18px;padding:10px 0}
+  }
+  @media (pointer:coarse){
+    .fact-hover:hover .fact-preview-image{max-width:0;max-height:0;margin:0;opacity:0;visibility:hidden}
+    .fact-hover:focus .fact-preview-image{max-width:min(152px,42vw);max-height:min(112px,22vh);margin-top:8px;opacity:1;visibility:visible}
   }
   @media (min-width:861px) and (max-height:650px){
     body{overflow:auto}
@@ -338,14 +342,24 @@
           loading.className = "fact-loading";
           loading.textContent = "Loading";
           fact.appendChild(loading);
-          image.addEventListener("load", function(){ fact.classList.remove("is-loading"); }, {once:true});
-          image.addEventListener("error", function(){ fact.classList.remove("is-loading"); }, {once:true});
+          function finishLoading(){
+            fact.classList.remove("is-loading");
+            loading.remove();
+          }
+          image.addEventListener("load", finishLoading, {once:true});
+          image.addEventListener("error", finishLoading, {once:true});
         }
         image.src = fact.dataset.preview;
       }
     }
     fact.addEventListener("pointerenter", loadPreview);
     fact.addEventListener("focus", loadPreview);
+  });
+
+  document.addEventListener("pointerdown", function(e){
+    if (matchMedia("(pointer:coarse)").matches && !e.target.closest(".fact-hover")){
+      document.querySelectorAll(".fact-hover").forEach(function(fact){ if (fact === document.activeElement) fact.blur(); });
+    }
   });
 
   var spellWords = document.querySelectorAll(".spell-word");
