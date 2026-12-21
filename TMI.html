@@ -27,7 +27,7 @@
 <meta name="description" content="Learn about Hein Htet Kyaw (Woo Flo), a designer who enjoys typography, layouts, and learning through creative work.">
 <link rel="canonical" href="https://h-wf.online/TMI">
 <meta name="robots" content="index, follow">
-<script>document.documentElement.classList.add('fonts-pending')</script>
+<script>document.documentElement.classList.add('fonts-pending','gifs-pending')</script>
 <link rel="icon" type="image/png" href="./favicon.png?v=18f2459-static">
 <link rel="preload" href="/assets/nhd-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/nhd-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,6 +57,12 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html.fonts-pending body{visibility:hidden}
+  html.gifs-pending::after{
+    content:"";position:fixed;right:16px;bottom:16px;z-index:10000;width:42px;height:42px;
+    border:1px solid rgba(247,246,244,.55);background:rgba(20,20,19,.72);
+    animation:tmi-loading-pulse .9s ease-in-out infinite alternate;
+  }
+  @keyframes tmi-loading-pulse{from{opacity:.35}to{opacity:.85}}
   img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
   html,body{height:100%}
   body{
@@ -109,6 +115,14 @@
   }
   .fact-hover:hover .fact-preview-image,.fact-hover:focus .fact-preview-image{
     opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s;
+  }
+  .fact-hover.is-loading::before{
+    content:"";position:absolute;z-index:8;top:50%;right:calc(100% + 14px);width:120px;height:90px;
+    border:1px solid rgba(247,246,244,.55);background:rgba(247,246,244,.035);
+    transform:translate(8px,-50%);opacity:0;visibility:hidden;pointer-events:none;
+  }
+  .fact-hover.is-loading:hover::before,.fact-hover.is-loading:focus::before{
+    opacity:1;visibility:visible;transform:translate(0,-50%);
   }
   .facts .chrome-ray{text-shadow:0 0 0 transparent}
   .facts .chrome-ray::before{
@@ -212,6 +226,10 @@
     .fact-hover:hover .fact-preview-image,.fact-hover:focus .fact-preview-image{
       max-width:min(152px,42vw);max-height:min(112px,22vh);margin-top:8px;
       opacity:1;visibility:visible;transition-delay:0s;
+    }
+    .fact-hover.is-loading::before{
+      position:static;display:block;width:120px;height:90px;margin-top:8px;
+      transform:none;
     }
     .row{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:8px;margin-bottom:20px}
     .drive-pair{height:124px}
@@ -320,7 +338,14 @@
   document.querySelectorAll(".fact-hover").forEach(function(fact){
     function loadPreview(){
       var image = fact.querySelector(".fact-preview-image");
-      if (!image.hasAttribute("src")) image.src = fact.dataset.preview;
+      if (!image.hasAttribute("src")){
+        if (/\.gif$/i.test(fact.dataset.preview)){
+          fact.classList.add("is-loading");
+          image.addEventListener("load", function(){ fact.classList.remove("is-loading"); }, {once:true});
+          image.addEventListener("error", function(){ fact.classList.remove("is-loading"); }, {once:true});
+        }
+        image.src = fact.dataset.preview;
+      }
     }
     fact.addEventListener("pointerenter", loadPreview);
     fact.addEventListener("focus", loadPreview);
@@ -747,6 +772,30 @@
   document.addEventListener("pointerleave", function(){ cur.classList.remove("visible"); });
   window.addEventListener("pointerdown", function(){ cur.classList.add("dragging"); });
   window.addEventListener("pointerup", function(){ cur.classList.remove("dragging"); });
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var gifs = [
+    "./TMI/Funfacts/Gato.gif",
+    "./TMI/Funfacts/Avocado.gif"
+  ];
+  var remaining = gifs.length;
+
+  function loaded(){
+    remaining--;
+    if (remaining === 0) root.classList.remove("gifs-pending");
+  }
+
+  gifs.forEach(function(src){
+    var image = new Image();
+    image.onload = loaded;
+    image.onerror = loaded;
+    image.src = src;
+  });
+
+  setTimeout(function(){ root.classList.remove("gifs-pending"); }, 12000);
 })();
 </script>
 </body>
