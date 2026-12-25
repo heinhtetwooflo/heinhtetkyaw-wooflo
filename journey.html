@@ -119,7 +119,7 @@
       const flashRandom = () => {
         frame.classList.add('random');
         clearTimeout(flashTimer);
-        flashTimer = setTimeout(() => frame.classList.remove('random'), 240);
+        flashTimer = setTimeout(() => frame.classList.remove('random'), 120);
       };
 
       const scheduleFlashCycle = () => {
