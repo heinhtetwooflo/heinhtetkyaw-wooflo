@@ -23,6 +23,8 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preload" href="/assets/nhd-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/nhd-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/journey/journey.png" as="image">
+  <link rel="preload" href="/assets/journey/random.jpg" as="image">
   <link rel="stylesheet" href="/assets/settings-controls.css">
   <link rel="stylesheet" href="/assets/site-navigation.css">
   <link rel="stylesheet" href="/assets/cursor-echo.css">
@@ -133,6 +135,15 @@
     (() => {
       const frame = document.getElementById('journey-frame');
       const soundButton = document.getElementById('journey-sound');
+      const journeyImage = new Image();
+      const randomImage = new Image();
+      journeyImage.src = '/assets/journey/journey.png';
+      randomImage.src = '/assets/journey/random.jpg';
+      let imagesReady = false;
+      Promise.all([
+        journeyImage.decode().catch(() => {}),
+        randomImage.decode().catch(() => {})
+      ]).then(() => { imagesReady = true; });
       let context;
       let gain;
       let source;
@@ -143,7 +154,8 @@
       let flashTimerInterval;
 
       const flashRandom = () => {
-        frame.classList.add('random');
+        if (!imagesReady) randomImage.decode().catch(() => {}).finally(() => frame.classList.add('random'));
+        else frame.classList.add('random');
         clearTimeout(flashTimer);
         flashTimer = setTimeout(() => frame.classList.remove('random'), 120);
       };
