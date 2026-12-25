@@ -2,70 +2,76 @@
   const source = document.getElementById('cursor-mark');
   if (!source || !matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const echoes = Array.from({ length: 4 }, (_, index) => {
-    const node = source.cloneNode(true);
-    node.removeAttribute('id');
-    node.className = 'cursor-echo';
-    node.setAttribute('aria-hidden', 'true');
-    node.style.setProperty('--echo-opacity', String(.25 - index * .045));
-    node.style.setProperty('--echo-scale', String(.94 - index * .09));
-    node.classList.toggle('dot-cursor', getComputedStyle(source.querySelector('svg') || source).display === 'none');
-    document.body.appendChild(node);
-    return { node, x: -100, y: -100 };
-  });
+  const follower = source.cloneNode(true);
+  follower.removeAttribute('id');
+  follower.className = 'cursor-echo';
+  follower.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(follower);
 
-  const followRates = [.42, .36, .31, .27];
-  let target = null;
+  let targetX = -100;
+  let targetY = -100;
+  let x = targetX;
+  let y = targetY;
+  let vx = 0;
+  let vy = 0;
+  let active = false;
   let frame = 0;
-  const step = () => {
-    frame = 0;
-    if (!target) return;
-    let leader = target;
-    echoes.forEach((echo, index) => {
-      const follow = followRates[index];
-      echo.x += (leader.x - echo.x) * follow;
-      echo.y += (leader.y - echo.y) * follow;
-      echo.node.style.left = `${echo.x - 14}px`;
-      echo.node.style.top = `${echo.y - 14}px`;
-      leader = echo;
-    });
-    if (echoes.some(echo => Math.hypot(echo.x - target.x, echo.y - target.y) > .55)) {
-      frame = requestAnimationFrame(step);
+  let lastTime = performance.now();
+
+  const syncState = () => {
+    follower.classList.toggle('dragging', source.classList.contains('dragging'));
+    follower.classList.toggle('over-logo', source.classList.contains('over-logo'));
+  };
+  new MutationObserver(syncState).observe(source, { attributes: true, attributeFilter: ['class'] });
+  syncState();
+
+  const animate = now => {
+    const dt = Math.min(32, now - lastTime) / 16.667;
+    lastTime = now;
+    const stiffness = .105;
+    const damping = .72;
+    vx += (targetX - x) * stiffness * dt;
+    vy += (targetY - y) * stiffness * dt;
+    vx *= damping ** dt;
+    vy *= damping ** dt;
+    x += vx * dt;
+    y += vy * dt;
+
+    const speed = Math.min(2.2, Math.hypot(vx, vy) / 18);
+    const angle = Math.hypot(vx, vy) > .2 ? Math.atan2(vy, vx) * 180 / Math.PI : 0;
+    follower.style.left = `${x}px`;
+    follower.style.top = `${y}px`;
+    follower.style.setProperty('--elastic-angle', `${angle}deg`);
+    follower.style.setProperty('--elastic-x', String(1 + speed * .38));
+    follower.style.setProperty('--elastic-y', String(1 - speed * .13));
+
+    if (active || Math.hypot(targetX - x, targetY - y) > .5) frame = requestAnimationFrame(animate);
+    else frame = 0;
+  };
+
+  const ensureFrame = () => {
+    if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animate);
     }
   };
 
-  const syncState = () => {
-    const svg = source.querySelector('svg');
-    const dotCursor = svg ? getComputedStyle(svg).display === 'none' : getComputedStyle(source).display === 'none';
-    echoes.forEach(({ node }) => {
-      node.classList.toggle('dot-cursor', dotCursor);
-      ['dragging', 'over-logo', 'click-pulse'].forEach(name => {
-        node.classList.toggle(name, source.classList.contains(name));
-      });
-    });
-  };
-  new MutationObserver(syncState).observe(source, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
-    target = { x: event.clientX, y: event.clientY };
-    echoes.forEach(({ node }) => {
-      node.classList.add('visible');
-    });
+    active = true;
+    targetX = event.clientX;
+    targetY = event.clientY;
+    follower.classList.add('visible');
     syncState();
-    if (!frame) frame = requestAnimationFrame(step);
+    ensureFrame();
   }, { passive: true });
 
   const hide = () => {
-    target = null;
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    echoes.forEach(({ node }) => node.classList.remove('visible'));
+    active = false;
+    follower.classList.remove('visible');
   };
   document.addEventListener('pointerleave', hide);
   window.addEventListener('blur', hide);
   window.addEventListener('pointerdown', syncState);
   window.addEventListener('pointerup', syncState);
-  source.addEventListener('animationstart', syncState);
-  source.addEventListener('animationend', syncState);
-  syncState();
 })();

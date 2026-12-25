@@ -2,52 +2,24 @@
   position: fixed;
   left: -40px;
   top: -40px;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   z-index: 3990;
   pointer-events: none;
   opacity: 0;
   mix-blend-mode: difference;
-  transform: scale(var(--echo-scale, .85));
-  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(var(--elastic-angle, 0deg)) scale(var(--elastic-x, 1), var(--elastic-y, 1));
+  transform-origin: 50% 50%;
   transition: opacity .12s ease;
-  will-change: left, top, opacity, transform;
-}
-.cursor-echo.visible { opacity: var(--echo-opacity, .2); }
-.cursor-echo svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.cursor-echo.dot-cursor svg { display: none; }
-.cursor-echo::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
+  will-change: left, top, transform, opacity;
+  border: 1px solid #fff;
   border-radius: 50%;
-  background: #fff;
-  opacity: 0;
-  transform: translate(-50%, -50%);
 }
-.cursor-echo.dot-cursor::after { width: 7px; height: 7px; opacity: 1; }
-.cursor-echo.over-logo svg { transform: scale(.16); opacity: 0; }
-.cursor-echo.over-logo::after { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-.cursor-echo.dragging .marks-open { opacity: 0; }
-.cursor-echo.dragging .marks-closed { opacity: 1; }
-.cursor-echo.click-pulse:not(.over-logo) svg { animation: cursor-echo-pop .32s cubic-bezier(.2,.8,.25,1); }
-@keyframes cursor-echo-pop {
-  0% { transform: scale(1); }
-  38% { transform: scale(.68) rotate(-8deg); }
-  72% { transform: scale(1.28) rotate(3deg); }
-  100% { transform: scale(1); }
-}
+.cursor-echo.visible { opacity: .62; }
+.cursor-echo svg { display: none; }
+.cursor-echo.dot-cursor svg { display: none; }
+.cursor-echo::after { content: ""; position: absolute; inset: 50%; width: 4px; height: 4px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+.cursor-echo.over-logo { width: 22px; height: 22px; }
+.cursor-echo.dragging { width: 28px; height: 28px; }
 @media (pointer: coarse) { .cursor-echo { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cursor-echo { display: none; } }
