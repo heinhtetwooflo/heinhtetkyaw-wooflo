@@ -257,16 +257,28 @@
 
   if (logo.classList.contains('logo-home') && matchMedia('(max-width:600px)').matches) {
     let mobilePulseTimer = 0;
+    let mobilePulseCollapseTimer = 0;
+    let mobilePulseActive = true;
+    const stopMobilePulse = () => {
+      mobilePulseActive = false;
+      clearTimeout(mobilePulseTimer);
+      clearTimeout(mobilePulseCollapseTimer);
+      logo.classList.remove('open');
+    };
     const pulseMobileLogo = () => {
+      if (!mobilePulseActive) return;
       logo.classList.remove('open');
       void logo.offsetWidth;
       logo.classList.add('open');
-      window.setTimeout(() => {
+      mobilePulseCollapseTimer = window.setTimeout(() => {
         logo.classList.remove('open');
         mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 2001));
       }, 3500);
     };
     mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 2001));
+    document.querySelectorAll('#top-nav a').forEach(link => {
+      link.addEventListener('pointerdown', stopMobilePulse, { passive: true });
+    });
   }
 
   if (logo.classList.contains('logo-compact')) {
