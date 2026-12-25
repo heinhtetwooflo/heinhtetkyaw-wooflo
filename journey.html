@@ -44,6 +44,7 @@
       .journey-ticker{display:none}
       .journey-notice{display:none;position:fixed;left:var(--side-gutter);right:var(--side-gutter);top:calc(44% + 13vh + 16px);z-index:2488;font-family:var(--font);font-weight:500;font-size:18px;letter-spacing:-.01em;line-height:1.25;text-align:left}
       .journey-frame{
+        visibility:hidden;
         inset:44% auto auto 50%;
         width:calc(100% - (2 * var(--side-gutter)));
         height:auto;
@@ -53,6 +54,8 @@
         background-repeat:no-repeat;
         transform:translate(-50%,-50%);
       }
+      html:not(.fonts-pending) .journey-frame,
+      html:not(.fonts-pending) .journey-notice{visibility:visible}
       html:not(.fonts-pending) .journey-notice{display:block}
     }
   </style>
