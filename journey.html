@@ -26,11 +26,9 @@
   <link rel="stylesheet" href="/assets/settings-controls.css">
   <link rel="stylesheet" href="/assets/site-navigation.css">
   <link rel="stylesheet" href="/assets/cursor-echo.css">
-  <script defer src="/assets/site-navigation.js"></script>
-  <script defer src="/assets/font-ready.js"></script>
   <style>
-    @font-face{font-family:"NHD";font-weight:700;font-style:normal;font-display:swap;src:url("/assets/nhd-700.woff2") format("woff2")}
-    @font-face{font-family:"NHD";font-weight:500;font-style:normal;font-display:swap;src:url("/assets/nhd-500.woff2") format("woff2")}
+    @font-face{font-family:"NHD";font-weight:700;font-style:normal;font-display:block;src:url("/assets/nhd-700.woff2") format("woff2")}
+    @font-face{font-family:"NHD";font-weight:500;font-style:normal;font-display:block;src:url("/assets/nhd-500.woff2") format("woff2")}
     :root{--bg:#141413;--ink:#f7f6f4;--font:"NHD","Neue Haas Grotesk Display Pro",Inter,system-ui,sans-serif;--side-gutter:clamp(28px,5vw,80px);--ease:cubic-bezier(.3,.7,.15,1)}
     *{box-sizing:border-box;margin:0;padding:0}
     html.fonts-pending body{visibility:hidden}
@@ -76,6 +74,8 @@
       html:not(.fonts-pending) .journey-notice{display:block}
     }
   </style>
+  <script defer src="/assets/site-navigation.js"></script>
+  <script defer src="/assets/font-ready.js"></script>
 </head>
 <body>
   <div class="journey-frame" id="journey-frame" aria-hidden="true"></div>
