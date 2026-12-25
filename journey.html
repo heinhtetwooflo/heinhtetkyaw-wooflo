@@ -31,7 +31,7 @@
     #cursor-mark svg{display:none}
     #cursor-mark::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
     .journey-ticker{position:fixed;left:0;right:calc(var(--side-gutter) + 48px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2500;height:36px;overflow:hidden;font-family:var(--font);font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:36px}
-    .journey-ticker-track{display:flex;width:max-content;height:36px;align-items:center;animation:journey-ticker 68s linear infinite}
+    .journey-ticker-track{display:flex;width:max-content;height:36px;align-items:center;animation:journey-ticker 92s linear infinite}
     .journey-ticker-set{display:flex;width:max-content;height:36px;align-items:center}
     .journey-ticker-set span{display:block;white-space:nowrap;padding-right:3.5em}
     @keyframes journey-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -40,7 +40,7 @@
     @media (max-width:600px){
       .journey-ticker{font-size:18px}
       .journey-frame{
-        inset:50% auto auto 50%;
+        inset:44% auto auto 50%;
         width:calc(100% - (2 * var(--side-gutter)));
         height:auto;
         aspect-ratio:16/9;
@@ -111,6 +111,7 @@
       let gain;
       let source;
       let buffer;
+      let starting = false;
       let muted = false;
       let flashTimer;
       let flashTimerInterval;
@@ -136,11 +137,15 @@
       };
 
       const start = async () => {
+        if (starting) return;
+        starting = true;
         try {
           if (!context) {
             context = new (window.AudioContext || window.webkitAudioContext)();
             gain = context.createGain();
             gain.connect(context.destination);
+          }
+          if (!buffer) {
             const response = await fetch('/assets/journey/Dont%20Stop%20Believin.wav?v=2');
             buffer = await context.decodeAudioData(await response.arrayBuffer());
             source = context.createBufferSource();
@@ -152,9 +157,11 @@
             source.start(0);
           }
           await context.resume();
-          scheduleFlashCycle();
+          if (buffer) scheduleFlashCycle();
         } catch (error) {
           console.error('Journey audio could not start', error);
+        } finally {
+          starting = false;
         }
       };
 
@@ -166,7 +173,17 @@
       });
 
       start();
-      document.addEventListener('pointerdown', () => { if (context?.state !== 'running') start(); }, { once: true });
+      const unlockAudio = () => {
+        if (context && context.state === 'suspended') start();
+      };
+      ['pointerdown', 'touchend', 'keydown'].forEach(type => {
+        document.addEventListener(type, unlockAudio, { passive: true });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) unlockAudio();
+      });
+      window.addEventListener('pageshow', unlockAudio);
+      window.addEventListener('focus', unlockAudio);
 
       const cursor = document.getElementById('cursor-mark');
       window.addEventListener('pointermove', event => {
