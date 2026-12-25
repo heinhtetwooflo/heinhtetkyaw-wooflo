@@ -26,11 +26,17 @@
     #journey-sound .muted-mark{display:none}
     #journey-sound[aria-pressed="true"] .muted-mark{display:block}
     #journey-sound[aria-pressed="true"] .sound-waves{display:none}
+    #cursor-mark{position:fixed;left:-40px;top:-40px;width:28px;height:28px;z-index:4000;pointer-events:none;opacity:0;mix-blend-mode:difference;transition:opacity .12s ease}
+    #cursor-mark.visible{opacity:1}
+    #cursor-mark svg{display:none}
+    #cursor-mark::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+    @media (pointer:coarse){#cursor-mark{display:none}}
     @media (pointer:fine){body,button{cursor:none}}
   </style>
 </head>
 <body>
   <div class="journey-frame" id="journey-frame" aria-hidden="true"></div>
+  <div id="cursor-mark" aria-hidden="true"><svg viewBox="0 0 20 20"></svg></div>
 
   <a class="logo logo-compact" id="logo" href="/" aria-label="Home: heinhtetkyaw.wooflo">
     <span class="cs ch" aria-hidden="true"><svg class="g" viewBox="0 0 212.8 238.313"><path fill="#404040" d="M0 238.3V0H69.7V87.3H143.1V0H212.8V238.3H143.1V145H69.7V238.3H0Z"/></svg><span class="t">h</span></span>
@@ -69,7 +75,7 @@
       const flashRandom = () => {
         frame.classList.add('random');
         clearTimeout(flashTimer);
-        flashTimer = setTimeout(() => frame.classList.remove('random'), 450);
+        flashTimer = setTimeout(() => frame.classList.remove('random'), 240);
       };
 
       const scheduleCycle = () => {
@@ -110,6 +116,15 @@
 
       start();
       document.addEventListener('pointerdown', () => { if (context?.state !== 'running') start(); }, { once: true });
+
+      const cursor = document.getElementById('cursor-mark');
+      window.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        cursor.style.left = (event.clientX - 14) + 'px';
+        cursor.style.top = (event.clientY - 14) + 'px';
+        cursor.classList.add('visible');
+      });
+      document.addEventListener('pointerleave', () => cursor.classList.remove('visible'));
     })();
   </script>
 </body>
