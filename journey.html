@@ -153,9 +153,12 @@
       let flashTimer;
       let flashTimerInterval;
 
-      const flashRandom = () => {
-        if (!imagesReady) randomImage.decode().catch(() => {}).finally(() => frame.classList.add('random'));
-        else frame.classList.add('random');
+      const flashRandom = async () => {
+        if (!imagesReady) {
+          await randomImage.decode().catch(() => {});
+          imagesReady = true;
+        }
+        frame.classList.add('random');
         clearTimeout(flashTimer);
         flashTimer = setTimeout(() => frame.classList.remove('random'), 120);
       };
