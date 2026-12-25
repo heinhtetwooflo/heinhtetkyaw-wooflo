@@ -423,7 +423,7 @@
         setTimeout(function(){ if (!hovering) stop(); }, 260 + Math.random() * 360);
       }
       scheduleGlitch();
-    }, 3000 + Math.random() * 3000);
+    }, 5000 + Math.random() * 2000);
   }
   photo.addEventListener("pointerenter", function(){ hovering = true; start(); });
   photo.addEventListener("pointerleave", function(){ hovering = false; stop(); });
