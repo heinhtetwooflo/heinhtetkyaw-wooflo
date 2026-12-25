@@ -32,13 +32,13 @@
 <body>
   <div class="journey-frame" id="journey-frame" aria-hidden="true"></div>
 
-  <a class="logo logo-compact logo-on-light" id="logo" href="/" aria-label="Home: heinhtetkyaw.wooflo">
-    <span class="cs ch" aria-hidden="true"><svg class="g" viewBox="0 0 212.8 238.313"><path fill="#141413" d="M0 238.3V0H69.7V87.3H143.1V0H212.8V238.3H143.1V145H69.7V238.3H0Z"/></svg><span class="t">h</span></span>
+  <a class="logo logo-compact" id="logo" href="/" aria-label="Home: heinhtetkyaw.wooflo">
+    <span class="cs ch" aria-hidden="true"><svg class="g" viewBox="0 0 212.8 238.313"><path fill="#404040" d="M0 238.3V0H69.7V87.3H143.1V0H212.8V238.3H143.1V145H69.7V238.3H0Z"/></svg><span class="t">h</span></span>
     <span class="seg" aria-hidden="true"><span>einhtetk<span class="name-tail">yaw</span></span></span>
-    <span class="sep" aria-hidden="true"><i class="dash"><svg class="g" viewBox="229.151 0 84.236 238.313"><path fill="#141413" d="M241.9 238.3V174.7H306.9V238.3H241.9Z"/></svg><span class="t">.</span></i></span>
-    <span class="cs cw" aria-hidden="true"><svg class="g" viewBox="285.5 0 324.9 238.313"><path fill="#141413" d="M346.5 238.3L285.5 0H355.2L372.5 81.6L384.2 147.9H384.9C389.1 124.1 393.2 103.1 397.2 84.9L415.6 0H478.6L497 84.3L509 147.9H509.7C513.9 121 517.9 98.7 521.7 80.9L539 0H610.4L547.7 238.3H477.3L456 137.3L447.6 91H446.9C444.2 108.1 441.4 123.6 438.6 137.3L417.9 238.3H346.5Z"/></svg><span class="t">w</span></span>
+    <span class="sep" aria-hidden="true"><i class="dash"><svg class="g" viewBox="229.151 0 84.236 238.313"><path fill="#404040" d="M241.9 238.3V174.7H306.9V238.3H241.9Z"/></svg><span class="t">.</span></i></span>
+    <span class="cs cw" aria-hidden="true"><svg class="g" viewBox="285.5 0 324.9 238.313"><path fill="#404040" d="M346.5 238.3L285.5 0H355.2L372.5 81.6L384.2 147.9H384.9C389.1 124.1 393.2 103.1 397.2 84.9L415.6 0H478.6L497 84.3L509 147.9H509.7C513.9 121 517.9 98.7 521.7 80.9L539 0H610.4L547.7 238.3H477.3L456 137.3L447.6 91H446.9C444.2 108.1 441.4 123.6 438.6 137.3L417.9 238.3H346.5Z"/></svg><span class="t">w</span></span>
     <span class="seg" aria-hidden="true"><span><span class="name-double-o">oo</span></span></span>
-    <span class="cs cf" aria-hidden="true"><svg class="g" viewBox="606.4 0 183.7 238.313"><path fill="#141413" d="M606.4 238.3V0H790.1V58.7H676.1V97.7H770.5V151.7H676.1V238.3H606.4Z"/></svg><span class="t">f</span></span>
+    <span class="cs cf" aria-hidden="true"><svg class="g" viewBox="606.4 0 183.7 238.313"><path fill="#404040" d="M606.4 238.3V0H790.1V58.7H676.1V97.7H770.5V151.7H676.1V238.3H606.4Z"/></svg><span class="t">f</span></span>
     <span class="seg" aria-hidden="true"><span>lo</span></span>
   </a>
   <nav id="top-nav" aria-label="Pages">
@@ -69,14 +69,13 @@
       const flashRandom = () => {
         frame.classList.add('random');
         clearTimeout(flashTimer);
-        flashTimer = setTimeout(() => frame.classList.remove('random'), 900);
+        flashTimer = setTimeout(() => frame.classList.remove('random'), 450);
       };
 
       const scheduleCycle = () => {
         cycleTimers.forEach(clearTimeout);
         cycleTimers = [
-          setTimeout(() => { if (!muted) flashRandom(); }, 900),
-          setTimeout(() => { if (!muted) flashRandom(); }, 10600),
+          setTimeout(flashRandom, 900),
           setTimeout(scheduleCycle, 16064)
         ];
       };
