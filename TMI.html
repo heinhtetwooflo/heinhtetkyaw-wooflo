@@ -124,8 +124,8 @@
     background:linear-gradient(108deg,transparent 28%,rgba(196,230,255,.12) 40%,rgba(255,255,255,.9) 49%,rgba(158,212,255,.58) 54%,rgba(211,167,255,.2) 62%,transparent 73%);
     transform:translateX(-55%) skewX(-18deg);
   }
-  .facts .chrome-ray:hover,.facts .chrome-ray:focus{text-shadow:0 0 10px rgba(181,222,255,.62)}
-  .facts .chrome-ray:hover::before,.facts .chrome-ray:focus::before{animation:fact-chrome-ray .9s var(--ease) infinite}
+  .facts .chrome-ray:hover,.facts .chrome-ray:focus,.facts .chrome-ray.hint-active{text-shadow:0 0 10px rgba(181,222,255,.62)}
+  .facts .chrome-ray:hover::before,.facts .chrome-ray:focus::before,.facts .chrome-ray.hint-active::before{animation:fact-chrome-ray .9s var(--ease) infinite}
   @keyframes fact-chrome-ray{
     0%{opacity:0;transform:translateX(-55%) skewX(-18deg)}
     22%{opacity:.9}
@@ -134,7 +134,7 @@
   .spell-word{position:relative;display:inline-block;vertical-align:baseline;white-space:nowrap}
   .spell-letter{position:relative;left:0;transition:left .38s var(--ease)}
   .spell-measure{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;pointer-events:none}
-  .attention-fact:hover .spell-letter,.attention-fact:focus .spell-letter{left:var(--spell-shift,0px)}
+  .attention-fact:hover .spell-letter,.attention-fact:focus .spell-letter,.attention-fact.hint-active .spell-letter{left:var(--spell-shift,0px)}
 
   /* ---------- drives ---------- */
   .drives{display:grid;gap:var(--pad)}
@@ -382,10 +382,11 @@
 
   var mobileHintsEnabled = matchMedia("(max-width:860px)").matches && matchMedia("(pointer:coarse)").matches &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hintFacts = Array.from(factPreviews);
+  var hintFacts = Array.from(document.querySelectorAll(".facts li"));
   var lastHintIndex = -1;
   var hintTimer = 0;
   var manualFactActive = false;
+  var excludedHintFact = null;
 
   function clearFactHints(){
     clearTimeout(hintTimer);
@@ -395,10 +396,19 @@
   function showRandomFactHint(){
     clearTimeout(hintTimer);
     if (!mobileHintsEnabled || manualFactActive || document.hidden || !hintFacts.length) return;
-    var index = lastHintIndex;
-    while (index === lastHintIndex) index = Math.floor(Math.random() * hintFacts.length);
-    lastHintIndex = index;
-    var fact = hintFacts[index];
+    var availableFacts = hintFacts.filter(function(fact){ return fact !== excludedHintFact; });
+    if (!availableFacts.length) availableFacts = hintFacts;
+    var index = availableFacts.indexOf(hintFacts[lastHintIndex]);
+    if (index < 0) index = -1;
+    var nextFact = availableFacts[Math.floor(Math.random() * availableFacts.length)];
+    if (availableFacts.length > 1 && nextFact === hintFacts[lastHintIndex]) {
+      nextFact = availableFacts[(availableFacts.indexOf(nextFact) + 1) % availableFacts.length];
+    }
+    var factIndex = hintFacts.indexOf(nextFact);
+    if (factIndex < 0) factIndex = 0;
+    lastHintIndex = factIndex;
+    var fact = nextFact;
+    excludedHintFact = null;
     fact.dispatchEvent(new Event("pointerenter"));
     fact.classList.add("hint-active");
     hintTimer = setTimeout(function(){
@@ -412,12 +422,14 @@
     if (mobileHintsEnabled && !manualFactActive) hintTimer = setTimeout(showRandomFactHint, delay);
   }
 
-  factPreviews.forEach(function(fact){
+  hintFacts.forEach(function(fact){
     fact.addEventListener("pointerdown", function(){
+      excludedHintFact = fact;
       manualFactActive = true;
       clearFactHints();
     });
     fact.addEventListener("focus", function(){
+      excludedHintFact = fact;
       manualFactActive = true;
       clearFactHints();
     });
@@ -425,9 +437,9 @@
   scheduleFactHints(1800);
 
   document.addEventListener("pointerdown", function(e){
-    if (matchMedia("(pointer:coarse)").matches && !e.target.closest(".fact-hover")){
+    if (matchMedia("(pointer:coarse)").matches && !e.target.closest(".facts li")){
       var closedFact = false;
-      document.querySelectorAll(".fact-hover").forEach(function(fact){
+      hintFacts.forEach(function(fact){
         if (fact === document.activeElement) {
           fact.blur();
           closedFact = true;
