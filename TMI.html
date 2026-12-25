@@ -285,14 +285,14 @@
     </div>
 
     <ul class="facts">
-      <li class="fact-hover" data-preview="./TMI/Funfacts/Gato.gif" tabindex="0">
-        <span>Gato person (none ever fostered, yet)</span><img class="fact-preview-image" alt="" aria-hidden="true" draggable="false">
+      <li class="fact-hover" data-preview="./TMI/Funfacts/Gato.webp" tabindex="0">
+        <span>Gato person (none ever fostered, yet)</span><img class="fact-preview-image" alt="" aria-hidden="true" decoding="async" draggable="false">
       </li>
-      <li class="fact-hover" data-preview="./TMI/Funfacts/Avocado.gif" tabindex="0">
-        <span>Top-tier avocado enjoyer</span><img class="fact-preview-image" alt="" aria-hidden="true" draggable="false">
+      <li class="fact-hover" data-preview="./TMI/Funfacts/Avocado.webp" tabindex="0">
+        <span>Top-tier avocado enjoyer</span><img class="fact-preview-image" alt="" aria-hidden="true" decoding="async" draggable="false">
       </li>
       <li class="fact-hover" data-preview="./TMI/Funfacts/BrowserTabs.png" tabindex="0">
-        <span>Browser tabs hoarder</span><img class="fact-preview-image" alt="" aria-hidden="true" draggable="false">
+        <span>Browser tabs hoarder</span><img class="fact-preview-image" alt="" aria-hidden="true" decoding="async" draggable="false">
       </li>
       <li class="chrome-ray" tabindex="0">Chrome and glow fetish</li>
       <li class="attention-fact" tabindex="0" aria-label="Attention to details (spelling not included)">
@@ -332,11 +332,13 @@
     if (e.target.closest("img")) e.preventDefault();
   });
 
-  document.querySelectorAll(".fact-hover").forEach(function(fact){
+  var factPreviews = document.querySelectorAll(".fact-hover");
+
+  factPreviews.forEach(function(fact){
     function loadPreview(){
       var image = fact.querySelector(".fact-preview-image");
       if (!image.hasAttribute("src")){
-        if (/\.gif$/i.test(fact.dataset.preview)){
+        if (/\.(gif|webp)$/i.test(fact.dataset.preview)){
           fact.classList.add("is-loading");
           var loading = document.createElement("span");
           loading.className = "fact-loading";
@@ -355,6 +357,20 @@
     fact.addEventListener("pointerenter", loadPreview);
     fact.addEventListener("focus", loadPreview);
   });
+
+  function preloadFactPreviews(){
+    factPreviews.forEach(function(fact){
+      if (!fact.dataset.preview) return;
+      var preload = new Image();
+      preload.src = fact.dataset.preview;
+    });
+  }
+
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(preloadFactPreviews, {timeout: 1500});
+  } else {
+    setTimeout(preloadFactPreviews, 100);
+  }
 
   document.addEventListener("pointerdown", function(e){
     if (matchMedia("(pointer:coarse)").matches && !e.target.closest(".fact-hover")){
