@@ -70,7 +70,7 @@
       let gain;
       let muted = false;
       let flashTimer;
-      let cycleTimers = [];
+      let flashTimerInterval;
 
       const flashRandom = () => {
         frame.classList.add('random');
@@ -78,12 +78,18 @@
         flashTimer = setTimeout(() => frame.classList.remove('random'), 240);
       };
 
-      const scheduleCycle = () => {
-        cycleTimers.forEach(clearTimeout);
-        cycleTimers = [
-          setTimeout(flashRandom, 900),
-          setTimeout(scheduleCycle, 16064)
-        ];
+      const scheduleFlashCycle = () => {
+        clearInterval(flashTimerInterval);
+        const flashDelay = 900;
+        const cycleDuration = 16064;
+        let nextFlash = context.currentTime + flashDelay / 1000;
+        flashTimerInterval = setInterval(() => {
+          if (!context || muted) return;
+          if (context.currentTime >= nextFlash) {
+            flashRandom();
+            nextFlash += cycleDuration / 1000;
+          }
+        }, 50);
       };
 
       const start = async () => {
@@ -99,7 +105,7 @@
             source.loop = true;
             source.connect(gain);
             source.start(0);
-            scheduleCycle();
+            scheduleFlashCycle();
           }
           await context.resume();
         } catch (error) {
