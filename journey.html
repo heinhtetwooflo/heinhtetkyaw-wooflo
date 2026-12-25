@@ -146,7 +146,7 @@
             gain.connect(context.destination);
           }
           if (!buffer) {
-            const response = await fetch('/assets/journey/Dont%20Stop%20Believin.wav?v=2');
+            const response = await fetch('/assets/journey/journey-loop.bin?v=3');
             buffer = await context.decodeAudioData(await response.arrayBuffer());
             source = context.createBufferSource();
             source.buffer = buffer;

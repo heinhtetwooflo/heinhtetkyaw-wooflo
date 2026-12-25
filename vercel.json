@@ -9,6 +9,23 @@
   ],
   "headers": [
     {
+      "source": "/assets/journey/journey-loop.bin",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/assets/journey/(.*)",
       "headers": [
         {
