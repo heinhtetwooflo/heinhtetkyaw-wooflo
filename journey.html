@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Journey — Hein Htet Kyaw (Woo Flo)</title>
+  <meta name="description" content="Journey experience by Hein Htet Kyaw (Woo Flo).">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/assets/settings-controls.css">
+  <link rel="stylesheet" href="/assets/site-navigation.css">
+  <script defer src="/assets/site-navigation.js"></script>
+  <script defer src="/assets/font-ready.js"></script>
+  <style>
+    @font-face{font-family:"NHD";font-weight:700;font-style:normal;font-display:swap;src:url("/assets/nhd-700.woff2") format("woff2")}
+    @font-face{font-family:"NHD";font-weight:500;font-style:normal;font-display:swap;src:url("/assets/nhd-500.woff2") format("woff2")}
+    :root{--bg:#141413;--ink:#f7f6f4;--font:"NHD","Neue Haas Grotesk Display Pro",Inter,system-ui,sans-serif;--side-gutter:clamp(28px,5vw,80px);--ease:cubic-bezier(.3,.7,.15,1)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%;overflow:hidden}
+    body{background:#000;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+    .journey-frame{position:fixed;inset:0;background:#000 url("/assets/journey/journey.png") center/cover no-repeat;z-index:0}
+    .journey-frame.random{background-image:url("/assets/journey/random.jpg")}
+    #journey-sound{position:fixed;right:calc(var(--side-gutter) + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2600;width:36px;height:36px;border:1px solid rgba(247,246,244,.38);border-radius:50%;display:grid;place-items:center;color:#f7f6f4;background:rgba(0,0,0,.12);opacity:.48;cursor:pointer;transition:opacity .2s ease,background .2s ease}
+    #journey-sound:hover,#journey-sound:focus-visible{opacity:.9;background:rgba(0,0,0,.28)}
+    #journey-sound:focus-visible{outline:1px solid #f7f6f4;outline-offset:3px}
+    #journey-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+    #journey-sound .muted-mark{display:none}
+    #journey-sound[aria-pressed="true"] .muted-mark{display:block}
+    #journey-sound[aria-pressed="true"] .sound-waves{display:none}
+    @media (pointer:fine){body,button{cursor:none}}
+  </style>
+</head>
+<body>
+  <div class="journey-frame" id="journey-frame" aria-hidden="true"></div>
+
+  <a class="logo logo-compact logo-on-light" id="logo" href="/" aria-label="Home: heinhtetkyaw.wooflo">
+    <span class="cs ch" aria-hidden="true"><svg class="g" viewBox="0 0 212.8 238.313"><path fill="#141413" d="M0 238.3V0H69.7V87.3H143.1V0H212.8V238.3H143.1V145H69.7V238.3H0Z"/></svg><span class="t">h</span></span>
+    <span class="seg" aria-hidden="true"><span>einhtetk<span class="name-tail">yaw</span></span></span>
+    <span class="sep" aria-hidden="true"><i class="dash"><svg class="g" viewBox="229.151 0 84.236 238.313"><path fill="#141413" d="M241.9 238.3V174.7H306.9V238.3H241.9Z"/></svg><span class="t">.</span></i></span>
+    <span class="cs cw" aria-hidden="true"><svg class="g" viewBox="285.5 0 324.9 238.313"><path fill="#141413" d="M346.5 238.3L285.5 0H355.2L372.5 81.6L384.2 147.9H384.9C389.1 124.1 393.2 103.1 397.2 84.9L415.6 0H478.6L497 84.3L509 147.9H509.7C513.9 121 517.9 98.7 521.7 80.9L539 0H610.4L547.7 238.3H477.3L456 137.3L447.6 91H446.9C444.2 108.1 441.4 123.6 438.6 137.3L417.9 238.3H346.5Z"/></svg><span class="t">w</span></span>
+    <span class="seg" aria-hidden="true"><span><span class="name-double-o">oo</span></span></span>
+    <span class="cs cf" aria-hidden="true"><svg class="g" viewBox="606.4 0 183.7 238.313"><path fill="#141413" d="M606.4 238.3V0H790.1V58.7H676.1V97.7H770.5V151.7H676.1V238.3H606.4Z"/></svg><span class="t">f</span></span>
+    <span class="seg" aria-hidden="true"><span>lo</span></span>
+  </a>
+  <nav id="top-nav" aria-label="Pages">
+    <a href="/works">Works</a>
+    <a href="/TMI">TMI</a>
+    <a href="/journey" aria-current="page">Journey</a>
+  </nav>
+
+  <button id="journey-sound" type="button" aria-label="Mute audio" aria-pressed="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M3 8v4h3l4 3V5L6 8H3Z"/>
+      <path class="sound-waves" d="M13 7.2c.9.7.9 4.9 0 5.6M15.5 5c2.2 2 2.2 8 0 10"/>
+      <path class="muted-mark" d="M13 7l5 6M18 7l-5 6"/>
+    </svg>
+  </button>
+
+  <script>
+    (() => {
+      const frame = document.getElementById('journey-frame');
+      const soundButton = document.getElementById('journey-sound');
+      let context;
+      let source;
+      let gain;
+      let muted = false;
+      let flashTimer;
+      let cycleTimers = [];
+
+      const flashRandom = () => {
+        frame.classList.add('random');
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => frame.classList.remove('random'), 900);
+      };
+
+      const scheduleCycle = () => {
+        cycleTimers.forEach(clearTimeout);
+        cycleTimers = [
+          setTimeout(() => { if (!muted) flashRandom(); }, 900),
+          setTimeout(() => { if (!muted) flashRandom(); }, 10600),
+          setTimeout(scheduleCycle, 16064)
+        ];
+      };
+
+      const start = async () => {
+        try {
+          if (!context) {
+            context = new (window.AudioContext || window.webkitAudioContext)();
+            gain = context.createGain();
+            gain.connect(context.destination);
+            const response = await fetch('/assets/journey/Dont%20Stop%20Believin.mp3');
+            const buffer = await context.decodeAudioData(await response.arrayBuffer());
+            source = context.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+            source.connect(gain);
+            source.start(0);
+            scheduleCycle();
+          }
+          await context.resume();
+        } catch (error) {
+          console.error('Journey audio could not start', error);
+        }
+      };
+
+      soundButton.addEventListener('click', () => {
+        muted = !muted;
+        if (gain) gain.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .02);
+        soundButton.setAttribute('aria-pressed', String(muted));
+        soundButton.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
+      });
+
+      start();
+      document.addEventListener('pointerdown', () => { if (context?.state !== 'running') start(); }, { once: true });
+    })();
+  </script>
+</body>
+</html>
