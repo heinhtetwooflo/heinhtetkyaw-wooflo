@@ -255,6 +255,18 @@
   let longPressTriggered = false;
   let suppressLogoClick = false;
 
+  if (logo.classList.contains('logo-home') && matchMedia('(max-width:600px)').matches) {
+    let mobilePulseTimer = 0;
+    const pulseMobileLogo = () => {
+      logo.classList.remove('open');
+      void logo.offsetWidth;
+      logo.classList.add('open');
+      window.setTimeout(() => logo.classList.remove('open'), 1000);
+      mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 9000));
+    };
+    mobilePulseTimer = window.setTimeout(pulseMobileLogo, 2500 + Math.floor(Math.random() * 4000));
+  }
+
   if (logo.classList.contains('logo-compact')) {
     logo.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'touch' || event.button !== 0) return;
