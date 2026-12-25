@@ -37,7 +37,19 @@
     @keyframes journey-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     @media (pointer:coarse){#cursor-mark{display:none}}
     @media (pointer:fine){body,button{cursor:none}}
-    @media (max-width:600px){.journey-ticker{font-size:18px}}
+    @media (max-width:600px){
+      .journey-ticker{font-size:18px}
+      .journey-frame{
+        inset:50% auto auto 50%;
+        width:calc(100% - (2 * var(--side-gutter)));
+        height:auto;
+        aspect-ratio:16/9;
+        background-position:center;
+        background-size:contain;
+        background-repeat:no-repeat;
+        transform:translate(-50%,-50%);
+      }
+    }
   </style>
 </head>
 <body>
