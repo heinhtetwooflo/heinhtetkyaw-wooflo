@@ -32,7 +32,8 @@
     #cursor-mark::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
     .journey-ticker{position:fixed;left:calc(var(--side-gutter) + env(safe-area-inset-left,0px));right:calc(var(--side-gutter) + 48px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2500;height:36px;overflow:hidden;font-family:var(--font);font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:36px}
     .journey-ticker-track{display:flex;width:max-content;height:36px;align-items:center;animation:journey-ticker 38s linear infinite}
-    .journey-ticker-track span{display:block;white-space:nowrap;padding-right:3.5em}
+    .journey-ticker-set{display:flex;width:max-content;height:36px;align-items:center}
+    .journey-ticker-set span{display:block;white-space:nowrap;padding-right:3.5em}
     @keyframes journey-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     @media (pointer:coarse){#cursor-mark{display:none}}
     @media (pointer:fine){body,button{cursor:none}}
@@ -67,8 +68,26 @@
   </button>
   <div class="journey-ticker" aria-label="Journey page notice">
     <div class="journey-ticker-track">
-      <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
-      <span aria-hidden="true">Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+      <div class="journey-ticker-set">
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+      </div>
+      <div class="journey-ticker-set" aria-hidden="true">
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+        <span>Journey page's content is still being fine-tuned. Here's a better Journey in the meantime.</span>
+      </div>
     </div>
   </div>
 
