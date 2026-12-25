@@ -129,7 +129,7 @@
             context = new (window.AudioContext || window.webkitAudioContext)();
             gain = context.createGain();
             gain.connect(context.destination);
-            const response = await fetch('/assets/journey/Dont%20Stop%20Believin.wav?v=1');
+            const response = await fetch('/assets/journey/Dont%20Stop%20Believin.wav?v=2');
             buffer = await context.decodeAudioData(await response.arrayBuffer());
             source = context.createBufferSource();
             source.buffer = buffer;
