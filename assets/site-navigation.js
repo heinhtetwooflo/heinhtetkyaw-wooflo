@@ -262,9 +262,9 @@
       void logo.offsetWidth;
       logo.classList.add('open');
       window.setTimeout(() => logo.classList.remove('open'), 1000);
-      mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 9000));
+      mobilePulseTimer = window.setTimeout(pulseMobileLogo, 4000 + Math.floor(Math.random() * 2001));
     };
-    mobilePulseTimer = window.setTimeout(pulseMobileLogo, 2500 + Math.floor(Math.random() * 4000));
+    mobilePulseTimer = window.setTimeout(pulseMobileLogo, 4000 + Math.floor(Math.random() * 2001));
   }
 
   if (logo.classList.contains('logo-compact')) {
