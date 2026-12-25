@@ -261,8 +261,10 @@
       logo.classList.remove('open');
       void logo.offsetWidth;
       logo.classList.add('open');
-      window.setTimeout(() => logo.classList.remove('open'), 2500);
-      mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 2001));
+      window.setTimeout(() => {
+        logo.classList.remove('open');
+        mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 2001));
+      }, 3500);
     };
     mobilePulseTimer = window.setTimeout(pulseMobileLogo, 5000 + Math.floor(Math.random() * 2001));
   }

@@ -152,6 +152,7 @@ html.nav-page-arrival .logo{view-transition-name:none}
 @media (max-width:600px){
   :root{--nav-inset:12px;--logo-nav-offset:-2.5px;--home-logo-top:calc(50% - 36px)}
   .logo-home.open{font-size:min(var(--fs),7.2vw);transition-duration:.38s,.38s,.38s,.38s,.38s}
+  .logo-home:not(.open){transition-duration:.65s,.65s,.65s,.65s,.65s}
   .logo-home{transition:left .58s var(--ease),top .58s var(--ease),font-size .58s var(--ease),letter-spacing .58s var(--ease),transform .58s var(--ease)}
   .logo-home.nav-leaving{top:calc(var(--nav-inset) + var(--logo-nav-offset) + env(safe-area-inset-top,0px));font-size:34px}
   .logo .cs{transition:width .2s ease-out,margin .2s ease-out}
