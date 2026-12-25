@@ -65,9 +65,9 @@
     (() => {
       const frame = document.getElementById('journey-frame');
       const soundButton = document.getElementById('journey-sound');
-      let context;
-      let source;
-      let gain;
+      const audio = new Audio('/assets/journey/Dont%20Stop%20Believin.mp3?v=3c3ba0b');
+      audio.loop = true;
+      audio.preload = 'auto';
       let muted = false;
       let flashTimer;
       let flashTimerInterval;
@@ -81,33 +81,24 @@
       const scheduleFlashCycle = () => {
         clearInterval(flashTimerInterval);
         const flashDelay = 900;
-        const cycleDuration = 16064;
-        let nextFlash = context.currentTime + flashDelay / 1000;
+        const cycleDuration = audio.duration || 16.064;
+        let nextFlash = flashDelay / 1000;
+        let lastTime = audio.currentTime;
         flashTimerInterval = setInterval(() => {
-          if (!context || muted) return;
-          if (context.currentTime >= nextFlash) {
+          if (audio.paused || muted) return;
+          if (audio.currentTime < lastTime - 1) nextFlash -= cycleDuration;
+          if (audio.currentTime >= nextFlash) {
             flashRandom();
-            nextFlash += cycleDuration / 1000;
+            nextFlash += cycleDuration;
           }
+          lastTime = audio.currentTime;
         }, 50);
       };
 
       const start = async () => {
         try {
-          if (!context) {
-            context = new (window.AudioContext || window.webkitAudioContext)();
-            gain = context.createGain();
-            gain.connect(context.destination);
-            const response = await fetch('/assets/journey/Dont%20Stop%20Believin.mp3?v=3c3ba0b');
-            const buffer = await context.decodeAudioData(await response.arrayBuffer());
-            source = context.createBufferSource();
-            source.buffer = buffer;
-            source.loop = true;
-            source.connect(gain);
-            source.start(0);
-            scheduleFlashCycle();
-          }
-          await context.resume();
+          await audio.play();
+          scheduleFlashCycle();
         } catch (error) {
           console.error('Journey audio could not start', error);
         }
@@ -115,13 +106,13 @@
 
       soundButton.addEventListener('click', () => {
         muted = !muted;
-        if (gain) gain.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .02);
+        audio.muted = muted;
         soundButton.setAttribute('aria-pressed', String(muted));
         soundButton.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
       });
 
       start();
-      document.addEventListener('pointerdown', () => { if (context?.state !== 'running') start(); }, { once: true });
+      document.addEventListener('pointerdown', () => { if (audio.paused) start(); }, { once: true });
 
       const cursor = document.getElementById('cursor-mark');
       window.addEventListener('pointermove', event => {
