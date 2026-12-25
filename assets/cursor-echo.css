@@ -12,7 +12,7 @@
 }
 .cursor-ribbon path {
   fill: #fff;
-  filter: blur(1.2px);
+  filter: blur(.6px);
 }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .cursor-ribbon { display: none; }
