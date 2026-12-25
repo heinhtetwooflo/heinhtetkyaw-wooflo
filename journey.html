@@ -30,8 +30,8 @@
     #cursor-mark.visible{opacity:1}
     #cursor-mark svg{display:none}
     #cursor-mark::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
-    .journey-ticker{position:fixed;left:calc(var(--side-gutter) + env(safe-area-inset-left,0px));right:calc(var(--side-gutter) + 48px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2500;height:36px;overflow:hidden;font-family:var(--font);font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:36px}
-    .journey-ticker-track{display:flex;width:max-content;height:36px;align-items:center;animation:journey-ticker 38s linear infinite}
+    .journey-ticker{position:fixed;left:0;right:calc(var(--side-gutter) + 48px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2500;height:36px;overflow:hidden;font-family:var(--font);font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:36px}
+    .journey-ticker-track{display:flex;width:max-content;height:36px;align-items:center;animation:journey-ticker 68s linear infinite}
     .journey-ticker-set{display:flex;width:max-content;height:36px;align-items:center}
     .journey-ticker-set span{display:block;white-space:nowrap;padding-right:3.5em}
     @keyframes journey-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
