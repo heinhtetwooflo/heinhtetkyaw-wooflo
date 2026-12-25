@@ -408,19 +408,21 @@
   var profiles = [];
   for (var i = 2; i <= 14; i++) profiles.push(src("Profile/profile " + i + ".png"));
   var cache = [], timer = null, n = 0, hovering = false;
+  var profileFrameInterval = 70;
+  var randomGlitchDuration = profiles.length * profileFrameInterval * 2;
   function preload(){ if (cache.length) return; profiles.forEach(function(p){ var im = new Image(); im.decoding = "async"; im.src = p; cache.push(im); }); }
   function start(){
     preload();
     if (timer) return;
     photo.classList.add("on");
-    timer = setInterval(function(){ flip.src = profiles[n++ % profiles.length]; }, 70);
+    timer = setInterval(function(){ flip.src = profiles[n++ % profiles.length]; }, profileFrameInterval);
   }
   function stop(){ clearInterval(timer); timer = null; if (!hovering) photo.classList.remove("on"); }
   function scheduleGlitch(){
     setTimeout(function(){
       if (!hovering){
         start();
-        setTimeout(function(){ if (!hovering) stop(); }, 260 + Math.random() * 360);
+        setTimeout(function(){ if (!hovering) stop(); }, randomGlitchDuration);
       }
       scheduleGlitch();
     }, 5000 + Math.random() * 2000);
